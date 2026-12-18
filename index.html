@@ -5,23 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic NPC</title>
 <style>
-  html { background: #fff; }
-  body { font-family: Georgia, serif; margin: 0; line-height: 1.6; color: #222; }
+  :root { --green: #2f5d34; --green-soft: #eef4ec; --ink: #232823; --muted: #667066; --line: #dfe6dd; }
+  html { background: #fbfcfa; }
+  body { font-family: Georgia, "Times New Roman", serif; margin: 0; line-height: 1.65; color: var(--ink); }
   .scene { position: fixed; top: 0; left: 0; width: 45vw; height: 100vh; background: #3d6b3a url("background.jpg") 58% center / cover no-repeat; }
-  main { margin-left: 45vw; padding: 40px 48px 60px; max-width: 820px; }
+  .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0) 80%, rgba(0,0,0,0.25)); }
+  main { margin-left: 45vw; padding: 48px 56px 64px; max-width: 820px; }
   @media (max-width: 900px) {
-    .scene { position: static; width: 100%; height: 60vh; background-position: 58% center; }
-    main { margin-left: 0; padding: 24px 18px 40px; }
+    .scene { position: relative; width: 100%; height: 60vh; }
+    .scene::after { background: linear-gradient(to bottom, rgba(0,0,0,0) 80%, rgba(0,0,0,0.25)); }
+    main { margin-left: 0; padding: 28px 20px 44px; }
   }
-  h1 { margin-bottom: 4px; }
-  h2 { margin-top: 40px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
-  .sub { color: #666; margin-top: 0; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f4f4f4; }
-  video { width: 100%; border: 1px solid #ddd; }
-  a { color: #1a5fb4; }
-  footer { margin-top: 48px; color: #666; font-size: 14px; }
+  h1 { font-size: 46px; line-height: 1.1; margin: 0 0 8px; color: var(--green); letter-spacing: 0.5px; }
+  h2 { font-size: 24px; margin: 48px 0 12px; padding-left: 12px; border-left: 4px solid var(--green); }
+  .sub { color: var(--muted); margin-top: 0; font-size: 17px; }
+  .sub::after { content: ""; display: block; width: 64px; height: 3px; background: var(--green); margin-top: 20px; border-radius: 2px; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 16px; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: none; }
+  th { background: var(--green); color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: var(--green-soft); }
+  li { margin-bottom: 8px; }
+  video { width: 100%; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+  a { color: var(--green); }
+  .button { display: inline-block; background: var(--green); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; }
+  .button:hover { background: #24482a; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
@@ -83,7 +92,7 @@ Team: Alexander Malakov, Aryan Premshankar Yadav, Manasha Sekar</p>
 </video>
 
 <h2>Code</h2>
-<p><a href="https://github.com/AlexMalakov/AgenticNPC">Source code on GitHub</a></p>
+<p><a class="button" href="https://github.com/AlexMalakov/AgenticNPC">View the source code on GitHub</a></p>
 
 <footer>Course project on agentic AI and human control, Northeastern University, Fall 2026.</footer>
 
